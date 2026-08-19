@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=Public+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;}
+  body{margin:0;}
+  a{color:#C15F3C;text-decoration:none;}
+  a:hover{color:#9E4526;}
+  @keyframes hubIn{from{opacity:0;transform:translateY(12px);}to{opacity:1;transform:none;}}
+  @keyframes demoIn{from{opacity:0;}to{opacity:1;}}
+</style>
+<script src="./content.js"></script>
+</helmet>
+
+<template id="__bundler_thumbnail" data-bg-color="#C15F3C">
+  <svg viewBox="0 0 1200 800" xmlns="http://www.w3.org/2000/svg">
+    <rect width="1200" height="800" fill="#C15F3C"/>
+    <g fill="none" stroke="#FBF3EA" stroke-width="34" stroke-linecap="round">
+      <path d="M360 470 Q600 300 840 470"/>
+      <line x1="360" y1="470" x2="360" y2="560"/>
+      <line x1="600" y1="385" x2="600" y2="560"/>
+      <line x1="840" y1="470" x2="840" y2="560"/>
+    </g>
+    <text x="600" y="672" fill="#FBF3EA" font-family="Georgia, serif" font-size="76" font-weight="600" text-anchor="middle" letter-spacing="2">AP</text>
+  </svg>
+</template>
+
+<div style="font-family:'Public Sans',system-ui,sans-serif;height:100vh;overflow:hidden;background:#F4EFE6;">
+
+  <!-- LAUNCHER / HUB -->
+  <sc-if value="{{ isHub }}" hint-placeholder-val="{{ true }}">
+  <div style="height:100vh;overflow-y:auto;display:flex;flex-direction:column;animation:hubIn .4s ease both;">
+    <div style="flex:1;display:flex;flex-direction:column;justify-content:center;max-width:1240px;margin:0 auto;width:100%;padding:48px 48px 40px;">
+      <div style="max-width:60em;margin-bottom:40px;">
+        <div style="display:flex;align-items:center;gap:13px;margin-bottom:24px;">
+          <div style="width:46px;height:46px;border-radius:13px;background:#C15F3C;display:flex;align-items:center;justify-content:center;color:#FAF5EC;font-family:'Newsreader',serif;font-size:22px;font-weight:600;">AP</div>
+          <div style="font-family:'Newsreader',serif;font-size:20px;font-weight:600;color:#241E19;">Alianza Puente <span style="color:#8A7E6F;font-size:15px;">· demo concepts</span></div>
+        </div>
+        <h1 style="font-family:'Newsreader',serif;font-weight:500;font-size:48px;line-height:1.05;letter-spacing:-1.2px;margin:0 0 16px;color:#241E19;text-wrap:balance;">Three website styles, three ways to navigate.</h1>
+        <p style="font-size:18px;color:#544A3E;line-height:1.6;margin:0;max-width:44em;">A fictional grassroots family resource center for Alder Creek, CA — built to show the look and feel without using the real organization&rsquo;s information. Each concept uses the same pages, but a different navigation pattern. Pick one to open it full-screen.</p>
+      </div>
+
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:20px;">
+        <sc-for list="{{ cards }}" as="card" hint-placeholder-count="3">
+          <button onClick="{{ card.onClick }}" style="{{ card.style }}">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:22px;">
+              <div style="font-size:12px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;opacity:0.85;">{{ card.kicker }}</div>
+              <div style="width:34px;height:34px;border-radius:50%;border:1.5px solid currentColor;display:flex;align-items:center;justify-content:center;font-size:15px;opacity:0.85;">→</div>
+            </div>
+            <div style="{{ card.previewStyle }}">
+              <div style="{{ card.barStyle }}"></div>
+              <div style="display:flex;gap:5px;flex-wrap:wrap;margin-top:10px;">
+                <sc-for list="{{ card.dots }}" as="d" hint-placeholder-count="5">
+                  <span style="{{ d }}"></span>
+                </sc-for>
+              </div>
+              <div style="{{ card.blockStyle }}"></div>
+            </div>
+            <div style="font-family:'Newsreader',serif;font-weight:600;font-size:26px;letter-spacing:-0.4px;margin:20px 0 8px;">{{ card.title }}</div>
+            <div style="font-size:14.5px;line-height:1.5;opacity:0.9;margin-bottom:16px;">{{ card.desc }}</div>
+            <div style="display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;padding:7px 13px;border-radius:999px;background:rgba(0,0,0,0.08);">{{ card.navType }}</div>
+          </button>
+        </sc-for>
+      </div>
+    </div>
+    <div style="text-align:center;padding:0 48px 32px;font-size:13px;color:#8A7E6F;">Fictional content for demonstration only · EN / ES language toggle inside each concept</div>
+  </div>
+  </sc-if>
+
+  <!-- ACTIVE DEMO -->
+  <sc-if value="{{ showDemo }}" hint-placeholder-val="{{ false }}">
+  <div style="height:100vh;position:relative;animation:demoIn .35s ease both;">
+    <button onClick="{{ backToHub }}" style="position:fixed;bottom:22px;left:22px;z-index:9999;display:flex;align-items:center;gap:8px;background:#241E19;color:#FAF5EC;border:1px solid rgba(255,255,255,0.15);padding:11px 18px 11px 14px;border-radius:999px;font-family:'Public Sans',sans-serif;font-weight:600;font-size:13.5px;cursor:pointer;box-shadow:0 12px 30px -10px rgba(0,0,0,0.6);">
+      <span style="font-size:15px;line-height:1;">←</span> {{ backLabel }}
+    </button>
+    <sc-if value="{{ isWarm }}" hint-placeholder-val="{{ false }}">
+      <dc-import name="Warm" hint-size="100%,100%"></dc-import>
+    </sc-if>
+    <sc-if value="{{ isClean }}" hint-placeholder-val="{{ false }}">
+      <dc-import name="Clean" hint-size="100%,100%"></dc-import>
+    </sc-if>
+    <sc-if value="{{ isBold }}" hint-placeholder-val="{{ false }}">
+      <dc-import name="Bold" hint-size="100%,100%"></dc-import>
+    </sc-if>
+  </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { view: 'hub' };
+
+  open(view) {
+    this.setState({ view });
+  }
+
+  renderVals() {
+    const view = this.state.view;
+    const open = (v) => () => this.open(v);
+
+    const cardBase = {
+      textAlign: 'left', cursor: 'pointer', border: '1px solid rgba(0,0,0,0.08)',
+      borderRadius: '22px', padding: '26px', fontFamily: 'inherit',
+      display: 'flex', flexDirection: 'column', transition: 'transform .18s ease, box-shadow .18s ease',
+      boxShadow: '0 20px 44px -30px rgba(40,30,20,0.5)',
+    };
+    const preview = { borderRadius: '12px', padding: '16px', height: '96px', overflow: 'hidden' };
+
+    const dot = (bg) => ({ width: '26px', height: '7px', borderRadius: '999px', background: bg, display: 'inline-block' });
+
+    const cards = [
+      {
+        onClick: open('warm'), kicker: 'Concept 01', title: 'Warm & Community',
+        desc: 'Humanist serif, photo-forward and heart-first. One long page you scroll through.',
+        navType: 'Scroll · anchor links',
+        style: { ...cardBase, background: '#FAF5EC', color: '#241E19' },
+        previewStyle: { ...preview, background: '#F3EAD9', border: '1px solid #EADCC5' },
+        barStyle: { height: '10px', width: '55%', borderRadius: '999px', background: '#C15F3C' },
+        blockStyle: { marginTop: '10px', height: '26px', borderRadius: '8px', background: '#FFFDF8', border: '1px solid #EADCC5' },
+        dots: [dot('#5F7355'), dot('#C15F3C'), dot('#C9A98C'), dot('#5F7355')],
+      },
+      {
+        onClick: open('clean'), kicker: 'Concept 02', title: 'Clean & Trustworthy',
+        desc: 'Institutional green, data-forward and grant-credible. Real page-to-page navigation.',
+        navType: 'Multi-page · page changes',
+        style: { ...cardBase, background: '#163A2B', color: '#EAF0EA' },
+        previewStyle: { ...preview, background: 'rgba(234,240,234,0.08)', border: '1px solid rgba(234,240,234,0.18)' },
+        barStyle: { height: '10px', width: '45%', borderRadius: '999px', background: '#A8823C' },
+        blockStyle: { marginTop: '10px', height: '26px', borderRadius: '8px', background: 'rgba(234,240,234,0.12)' },
+        dots: [dot('#9FCBB0'), dot('#A8823C'), dot('#9FCBB0'), dot('#EAF0EA')],
+      },
+      {
+        onClick: open('bold'), kicker: 'Concept 03', title: 'Bold & Editorial',
+        desc: 'Big display serif and vibrant blue. Content morphs dynamically in-frame as you tab.',
+        navType: 'In-frame · dynamic tabs',
+        style: { ...cardBase, background: '#1F3BE0', color: '#FBF5E9' },
+        previewStyle: { ...preview, background: 'rgba(251,245,233,0.12)', border: '1px solid rgba(251,245,233,0.25)' },
+        barStyle: { height: '10px', width: '60%', borderRadius: '999px', background: '#FBF5E9' },
+        blockStyle: { marginTop: '10px', height: '26px', borderRadius: '8px', background: 'rgba(251,245,233,0.16)' },
+        dots: [dot('#FBF5E9'), dot('#C9D2FF'), dot('#FBF5E9'), dot('#C9D2FF')],
+      },
+    ];
+
+    return {
+      cards,
+      isHub: view === 'hub',
+      showDemo: view !== 'hub',
+      isWarm: view === 'warm',
+      isClean: view === 'clean',
+      isBold: view === 'bold',
+      backLabel: 'All demos',
+      backToHub: () => this.open('hub'),
+    };
+  }
+}
+</script>
+</body>
+</html>

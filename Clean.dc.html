@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;}
+  body{margin:0;}
+  a{color:#21543E;text-decoration:none;}
+  a:hover{color:#163A2B;}
+  ::selection{background:#CFE0D5;}
+  @keyframes cleanPageIn{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:none;}}
+</style>
+<script src="./content.js"></script>
+<script src="./image-slot.js"></script>
+</helmet>
+
+<div ref="{{ bindScroll }}" style="font-family:'Libre Franklin',system-ui,sans-serif;background:#F5F6F3;color:#1B241F;-webkit-font-smoothing:antialiased;line-height:1.55;height:100vh;overflow-y:auto;">
+
+  <!-- Top bar -->
+  <header style="background:#FFFFFF;border-bottom:1px solid #E2E5DE;position:sticky;top:0;z-index:20;">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:24px;padding:14px 40px;">
+      <div onClick="{{ goHome }}" style="display:flex;align-items:center;gap:12px;cursor:pointer;">
+        <div style="width:40px;height:40px;border-radius:9px;background:#163A2B;display:flex;align-items:center;justify-content:center;color:#F5F6F3;font-size:17px;font-weight:800;">AP</div>
+        <div style="line-height:1.15;">
+          <div style="font-size:17px;font-weight:800;letter-spacing:-0.4px;">{{ c.brand }}</div>
+          <div style="font-size:10px;letter-spacing:0.16em;text-transform:uppercase;color:#7C867E;font-weight:600;">{{ c.sub }}</div>
+        </div>
+      </div>
+      <nav style="display:flex;align-items:center;gap:4px;font-size:14px;font-weight:600;">
+        <sc-for list="{{ nav }}" as="item" hint-placeholder-count="6">
+          <a href="#" onClick="{{ item.onClick }}" style="{{ item.style }}">{{ item.label }}</a>
+        </sc-for>
+      </nav>
+      <div style="display:flex;align-items:center;gap:12px;">
+        <div style="display:flex;border:1px solid #CDD3CA;border-radius:8px;overflow:hidden;font-size:12px;font-weight:700;">
+          <button onClick="{{ setEn }}" style="{{ enBtnStyle }}">EN</button>
+          <button onClick="{{ setEs }}" style="{{ esBtnStyle }}">ES</button>
+        </div>
+        <a href="#" style="background:#A8823C;color:#FFFFFF;padding:9px 18px;border-radius:8px;font-weight:700;font-size:14px;">{{ c.donate }}</a>
+      </div>
+    </div>
+    <!-- fake URL / breadcrumb bar to make page changes explicit -->
+    <div style="background:#EEF0EB;border-top:1px solid #E7EAE3;padding:7px 40px;font-size:12.5px;color:#7C867E;display:flex;align-items:center;gap:8px;">
+      <span style="width:9px;height:9px;border-radius:50%;background:#7FB08E;display:inline-block;"></span>
+      <span style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace;">alianzapuente.org{{ path }}</span>
+    </div>
+  </header>
+
+  <!-- PAGE: HOME -->
+  <sc-if value="{{ isHome }}" hint-placeholder-val="{{ true }}">
+  <div style="animation:cleanPageIn .32s ease both;">
+    <section style="background:#163A2B;color:#EAF0EA;">
+      <div style="max-width:1200px;margin:0 auto;padding:66px 40px 0;display:grid;grid-template-columns:1.15fr 0.85fr;gap:52px;align-items:start;">
+        <div style="padding-bottom:66px;">
+          <div style="display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:#9FCBB0;margin-bottom:20px;border:1px solid rgba(159,203,176,0.35);padding:6px 14px;border-radius:999px;">{{ c.heroEyebrow }}</div>
+          <h1 style="font-weight:800;font-size:48px;line-height:1.06;letter-spacing:-1.3px;margin:0 0 20px;text-wrap:balance;">{{ c.heroTitle }}</h1>
+          <p style="font-size:17.5px;color:#C7D6C9;max-width:32em;margin:0 0 28px;">{{ c.heroBody }}</p>
+          <div style="display:flex;gap:12px;flex-wrap:wrap;">
+            <a href="#" onClick="{{ goContact }}" style="background:#A8823C;color:#FFFFFF;padding:13px 24px;border-radius:9px;font-weight:700;font-size:15px;">{{ c.heroCta1 }}</a>
+            <a href="#" onClick="{{ goPrograms }}" style="background:rgba(234,240,234,0.1);color:#EAF0EA;padding:13px 24px;border-radius:9px;font-weight:700;font-size:15px;border:1px solid rgba(234,240,234,0.3);">{{ c.heroCta2 }}</a>
+          </div>
+        </div>
+        <div style="height:100%;min-height:320px;position:relative;border-radius:14px 14px 0 0;overflow:hidden;margin-bottom:-1px;">
+          <image-slot id="clean-hero" shape="rect" fit="cover" placeholder="Photo — community program in action"></image-slot>
+        </div>
+      </div>
+    </section>
+
+    <section style="background:#FFFFFF;border-bottom:1px solid #E2E5DE;">
+      <div style="max-width:1200px;margin:0 auto;padding:40px;">
+        <div style="font-size:12px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:#8A938B;margin-bottom:22px;">{{ c.statsTitle }} · {{ c.statsSub }}</div>
+        <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:2px;background:#E2E5DE;border:1px solid #E2E5DE;border-radius:12px;overflow:hidden;">
+          <sc-for list="{{ c.stats }}" as="s" hint-placeholder-count="4">
+            <div style="background:#FFFFFF;padding:24px;">
+              <div style="font-size:38px;font-weight:800;letter-spacing:-1px;color:#163A2B;line-height:1;">{{ s.num }}</div>
+              <div style="font-size:13px;color:#5C665E;margin-top:8px;">{{ s.label }}</div>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+    </section>
+
+    <section style="max-width:1200px;margin:0 auto;padding:64px 40px;display:grid;grid-template-columns:1fr 1fr;gap:52px;align-items:center;">
+      <div>
+        <div style="font-size:12px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:#A8823C;margin-bottom:14px;">{{ c.missionTitle }}</div>
+        <h2 style="font-weight:800;font-size:30px;line-height:1.16;letter-spacing:-0.7px;margin:0 0 16px;text-wrap:balance;">{{ c.missionBody }}</h2>
+        <a href="#" onClick="{{ goAbout }}" style="font-weight:700;font-size:15px;">{{ readMore }} →</a>
+      </div>
+      <div style="height:300px;position:relative;border-radius:14px;overflow:hidden;border:1px solid #E2E5DE;">
+        <image-slot id="clean-mission" shape="rect" fit="cover" placeholder="Photo — staff and volunteers"></image-slot>
+      </div>
+    </section>
+
+    <section style="background:#EEF0EB;border-top:1px solid #E2E5DE;">
+      <div style="max-width:1200px;margin:0 auto;padding:60px 40px;">
+        <div style="display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:26px;flex-wrap:wrap;">
+          <h2 style="font-weight:800;font-size:26px;letter-spacing:-0.6px;margin:0;">{{ c.programsTitle }}</h2>
+          <a href="#" onClick="{{ goPrograms }}" style="font-weight:700;font-size:14.5px;">{{ viewAll }} →</a>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px;">
+          <sc-for list="{{ programsTop }}" as="p" hint-placeholder-count="6">
+            <div style="background:#FFFFFF;border:1px solid #E2E5DE;border-radius:12px;padding:22px;">
+              <div style="min-width:38px;height:38px;border-radius:9px;background:#163A2B;display:flex;align-items:center;justify-content:center;color:#EAF0EA;font-size:14px;font-weight:800;width:38px;margin-bottom:14px;">{{ p.mark }}</div>
+              <h3 style="font-size:16.5px;font-weight:700;margin:0 0 5px;">{{ p.title }}</h3>
+              <p style="font-size:13.5px;color:#5C665E;margin:0;line-height:1.5;">{{ p.desc }}</p>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+    </section>
+
+    <section style="background:#163A2B;color:#EAF0EA;">
+      <div style="max-width:1200px;margin:0 auto;padding:60px 40px;display:grid;grid-template-columns:1.2fr 0.8fr;gap:48px;align-items:center;">
+        <div>
+          <h2 style="font-weight:800;font-size:32px;line-height:1.1;letter-spacing:-0.8px;margin:0 0 14px;text-wrap:balance;">{{ c.donateTitle }}</h2>
+          <p style="font-size:16px;color:#C7D6C9;margin:0 0 24px;max-width:34em;">{{ c.donateBody }}</p>
+          <a href="#" style="background:#A8823C;color:#FFFFFF;padding:14px 28px;border-radius:9px;font-weight:700;font-size:15.5px;">{{ c.donateCta }}</a>
+        </div>
+        <div style="background:rgba(234,240,234,0.08);border:1px solid rgba(234,240,234,0.2);border-radius:12px;padding:24px;">
+          <div style="font-size:13px;font-weight:700;letter-spacing:0.04em;text-transform:uppercase;margin-bottom:6px;color:#9FCBB0;">{{ c.newsletterTitle }}</div>
+          <p style="font-size:13.5px;color:#C7D6C9;margin:0 0 14px;">{{ c.newsletterBody }}</p>
+          <div style="display:flex;background:#FFFFFF;border-radius:9px;padding:5px;">
+            <input placeholder="{{ c.emailPlaceholder }}" style="flex:1;border:none;background:transparent;padding:9px 11px;font-size:14px;color:#1B241F;outline:none;font-family:inherit;" />
+            <button style="background:#163A2B;color:#EAF0EA;border:none;border-radius:7px;padding:0 15px;font-weight:700;font-size:14px;cursor:pointer;font-family:inherit;">{{ c.signup }}</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+  </sc-if>
+
+  <!-- PAGE: PROGRAMS -->
+  <sc-if value="{{ isPrograms }}" hint-placeholder-val="{{ false }}">
+  <div style="animation:cleanPageIn .32s ease both;max-width:1200px;margin:0 auto;padding:56px 40px 72px;">
+    <div style="max-width:42em;margin-bottom:36px;">
+      <div style="font-size:12px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:#A8823C;margin-bottom:12px;">{{ c.programsTitle }}</div>
+      <h1 style="font-weight:800;font-size:38px;line-height:1.1;letter-spacing:-1px;margin:0 0 12px;">{{ c.programsTitle }}</h1>
+      <p style="font-size:17px;color:#5C665E;margin:0;">{{ c.programsBody }}</p>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:14px;">
+      <sc-for list="{{ programs }}" as="p" hint-placeholder-count="12">
+        <div style="background:#FFFFFF;border:1px solid #E2E5DE;border-radius:12px;padding:24px 26px;display:flex;gap:18px;align-items:start;">
+          <div style="min-width:42px;width:42px;height:42px;border-radius:9px;background:#163A2B;display:flex;align-items:center;justify-content:center;color:#EAF0EA;font-size:14px;font-weight:800;">{{ p.mark }}</div>
+          <div>
+            <h3 style="font-size:17px;font-weight:700;margin:0 0 5px;">{{ p.title }}</h3>
+            <p style="font-size:14px;color:#5C665E;margin:0;line-height:1.5;">{{ p.desc }}</p>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+  </sc-if>
+
+  <!-- PAGE: TEAM -->
+  <sc-if value="{{ isTeam }}" hint-placeholder-val="{{ false }}">
+  <div style="animation:cleanPageIn .32s ease both;max-width:1200px;margin:0 auto;padding:56px 40px 72px;">
+    <div style="max-width:42em;margin-bottom:36px;">
+      <div style="font-size:12px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:#A8823C;margin-bottom:12px;">{{ c.teamTitle }}</div>
+      <h1 style="font-weight:800;font-size:38px;line-height:1.1;letter-spacing:-1px;margin:0 0 12px;">{{ c.teamTitle }}</h1>
+      <p style="font-size:17px;color:#5C665E;margin:0;">{{ c.teamBody }}</p>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:24px;">
+      <sc-for list="{{ c.team }}" as="m" hint-placeholder-count="6">
+        <div style="background:#FFFFFF;border:1px solid #E2E5DE;border-radius:12px;padding:24px;">
+          <div style="width:54px;height:54px;border-radius:50%;background:#163A2B;color:#EAF0EA;display:flex;align-items:center;justify-content:center;font-size:19px;font-weight:800;margin-bottom:14px;">{{ m.initials }}</div>
+          <div style="font-weight:700;font-size:16.5px;">{{ m.name }}</div>
+          <div style="font-size:13.5px;color:#7C867E;">{{ m.role }}</div>
+        </div>
+      </sc-for>
+    </div>
+    <div style="background:#EEF0EB;border:1px solid #E2E5DE;border-radius:12px;padding:24px 28px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;">
+      <p style="font-size:15px;color:#4C564E;margin:0;max-width:46em;">{{ c.volunteerNote }}</p>
+      <a href="#" onClick="{{ goContact }}" style="background:#163A2B;color:#EAF0EA;padding:11px 22px;border-radius:8px;font-weight:700;font-size:14px;white-space:nowrap;">{{ c.volunteerCta }}</a>
+    </div>
+  </div>
+  </sc-if>
+
+  <!-- PAGE: CALENDAR -->
+  <sc-if value="{{ isCalendar }}" hint-placeholder-val="{{ false }}">
+  <div style="animation:cleanPageIn .32s ease both;max-width:1200px;margin:0 auto;padding:56px 40px 72px;">
+    <div style="max-width:42em;margin-bottom:32px;">
+      <div style="font-size:12px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:#A8823C;margin-bottom:12px;">{{ c.calendarTitle }}</div>
+      <h1 style="font-weight:800;font-size:38px;line-height:1.1;letter-spacing:-1px;margin:0 0 12px;">{{ c.calendarTitle }}</h1>
+      <p style="font-size:17px;color:#5C665E;margin:0;">{{ c.calendarBody }}</p>
+    </div>
+    <div style="border:1px solid #E2E5DE;border-radius:12px;overflow:hidden;background:#FFFFFF;">
+      <sc-for list="{{ c.events }}" as="e" hint-placeholder-count="6">
+        <div style="display:flex;align-items:center;gap:22px;padding:18px 26px;border-bottom:1px solid #EDEFEA;">
+          <div style="text-align:center;min-width:56px;">
+            <div style="font-size:11px;font-weight:800;letter-spacing:0.08em;color:#A8823C;">{{ e.month }}</div>
+            <div style="font-size:28px;font-weight:800;line-height:1;letter-spacing:-1px;">{{ e.day }}</div>
+          </div>
+          <div style="flex:1;">
+            <h3 style="font-size:16.5px;font-weight:700;margin:0 0 3px;">{{ e.title }}</h3>
+            <div style="font-size:13.5px;color:#7C867E;">{{ e.time }} · {{ e.place }}</div>
+          </div>
+          <a href="#" style="font-size:13.5px;font-weight:700;color:#21543E;">{{ c.rsvp }} →</a>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+  </sc-if>
+
+  <!-- PAGE: ABOUT -->
+  <sc-if value="{{ isAbout }}" hint-placeholder-val="{{ false }}">
+  <div style="animation:cleanPageIn .32s ease both;max-width:1200px;margin:0 auto;padding:56px 40px 72px;">
+    <div style="max-width:42em;margin-bottom:32px;">
+      <div style="font-size:12px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:#A8823C;margin-bottom:12px;">{{ c.missionTitle }}</div>
+      <h1 style="font-weight:800;font-size:38px;line-height:1.1;letter-spacing:-1px;margin:0;">{{ aboutHeading }}</h1>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:start;">
+      <div>
+        <h2 style="font-weight:800;font-size:20px;margin:0 0 10px;color:#163A2B;">{{ c.missionTitle }}</h2>
+        <p style="font-size:16px;color:#4C564E;margin:0 0 28px;">{{ c.missionBody }}</p>
+        <h2 style="font-weight:800;font-size:20px;margin:0 0 10px;color:#163A2B;">{{ c.historyTitle }}</h2>
+        <p style="font-size:16px;color:#4C564E;margin:0;">{{ c.historyBody }}</p>
+      </div>
+      <div style="height:420px;position:relative;border-radius:14px;overflow:hidden;border:1px solid #E2E5DE;">
+        <image-slot id="clean-about" shape="rect" fit="cover" placeholder="Photo — our community"></image-slot>
+      </div>
+    </div>
+    <div style="margin-top:40px;padding-top:32px;border-top:1px solid #E2E5DE;">
+      <div style="font-size:12px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:#8A938B;margin-bottom:18px;">{{ c.fundersTitle }}</div>
+      <div style="display:flex;flex-wrap:wrap;gap:12px;">
+        <sc-for list="{{ c.funders }}" as="f" hint-placeholder-count="5">
+          <div style="border:1px solid #E2E5DE;border-radius:8px;padding:12px 20px;font-size:14px;font-weight:600;color:#5C665E;background:#FAFBF9;">{{ f }}</div>
+        </sc-for>
+      </div>
+    </div>
+  </div>
+  </sc-if>
+
+  <!-- PAGE: CONTACT -->
+  <sc-if value="{{ isContact }}" hint-placeholder-val="{{ false }}">
+  <div style="animation:cleanPageIn .32s ease both;max-width:1200px;margin:0 auto;padding:56px 40px 72px;">
+    <div style="max-width:42em;margin-bottom:32px;">
+      <div style="font-size:12px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:#A8823C;margin-bottom:12px;">{{ c.contactTitle }}</div>
+      <h1 style="font-weight:800;font-size:38px;line-height:1.1;letter-spacing:-1px;margin:0 0 12px;">{{ c.contactTitle }}</h1>
+      <p style="font-size:17px;color:#5C665E;margin:0;max-width:32em;">{{ c.contactBody }}</p>
+    </div>
+    <div style="display:grid;grid-template-columns:0.9fr 1.1fr;gap:44px;">
+      <div style="display:flex;flex-direction:column;gap:20px;">
+        <div>
+          <div style="font-size:11.5px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:#8A938B;margin-bottom:5px;">{{ c.visitTitle }}</div>
+          <div style="font-size:15.5px;">{{ addressLine }}</div>
+        </div>
+        <div>
+          <div style="font-size:11.5px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:#8A938B;margin-bottom:5px;">Tel</div>
+          <div style="font-size:15.5px;">{{ c.phone }}</div>
+        </div>
+        <div>
+          <div style="font-size:11.5px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:#8A938B;margin-bottom:5px;">Email</div>
+          <div style="font-size:15.5px;">{{ c.email }}</div>
+        </div>
+        <div>
+          <div style="font-size:11.5px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:#8A938B;margin-bottom:5px;">{{ c.hoursTitle }}</div>
+          <div style="font-size:15.5px;">{{ c.hours }}</div>
+        </div>
+      </div>
+      <div style="background:#FFFFFF;border:1px solid #E2E5DE;border-radius:12px;padding:28px;">
+        <div style="display:flex;flex-direction:column;gap:12px;">
+          <input placeholder="{{ c.contactFormName }}" style="border:1px solid #D9DED6;border-radius:9px;padding:12px 14px;font-size:14.5px;outline:none;font-family:inherit;" />
+          <input placeholder="{{ c.contactFormEmail }}" style="border:1px solid #D9DED6;border-radius:9px;padding:12px 14px;font-size:14.5px;outline:none;font-family:inherit;" />
+          <textarea placeholder="{{ c.contactFormMsg }}" rows="4" style="border:1px solid #D9DED6;border-radius:9px;padding:12px 14px;font-size:14.5px;outline:none;font-family:inherit;resize:vertical;"></textarea>
+          <button style="background:#163A2B;color:#EAF0EA;border:none;border-radius:9px;padding:13px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;">{{ c.contactSend }}</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  </sc-if>
+
+  <!-- Footer -->
+  <footer style="background:#111A15;color:#9FB0A4;padding:48px 40px 34px;">
+    <div style="max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:44px;">
+      <div>
+        <div style="display:flex;align-items:center;gap:11px;margin-bottom:13px;">
+          <div style="width:34px;height:34px;border-radius:8px;background:#21543E;display:flex;align-items:center;justify-content:center;color:#EAF0EA;font-size:14px;font-weight:800;">AP</div>
+          <div style="font-size:16px;font-weight:800;color:#EAF0EA;">{{ c.brand }}</div>
+        </div>
+        <p style="font-size:13.5px;max-width:26em;margin:0;line-height:1.6;">{{ c.footerBlurb }}</p>
+      </div>
+      <div>
+        <div style="font-size:11.5px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:#6B7A70;margin-bottom:12px;">{{ c.visitTitle }}</div>
+        <div style="font-size:13.5px;margin-bottom:4px;">{{ addressLine }}</div>
+        <div style="font-size:13.5px;margin-bottom:4px;">{{ c.phone }}</div>
+        <div style="font-size:13.5px;">{{ c.email }}</div>
+      </div>
+      <div>
+        <div style="font-size:11.5px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:#6B7A70;margin-bottom:12px;">{{ c.connectTitle }}</div>
+        <div style="display:flex;gap:9px;">
+          <a href="#" style="width:34px;height:34px;border-radius:8px;border:1px solid #2C3A31;display:flex;align-items:center;justify-content:center;color:#9FB0A4;font-size:13px;font-weight:800;">f</a>
+          <a href="#" style="width:34px;height:34px;border-radius:8px;border:1px solid #2C3A31;display:flex;align-items:center;justify-content:center;color:#9FB0A4;font-size:12px;font-weight:800;">IG</a>
+        </div>
+      </div>
+    </div>
+    <div style="max-width:1200px;margin:30px auto 0;padding-top:20px;border-top:1px solid #23302A;font-size:12px;color:#6B7A70;">© 2026 {{ c.brand }} · {{ c.footerNote }}</div>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1200,&quot;height&quot;:760}}">
+class Component extends DCLogic {
+  state = { lang: 'en', page: 'home' };
+
+  componentDidMount() {
+    if (window.AP_CONTENT) this.forceUpdate();
+    else { this._onReady = () => this.forceUpdate(); window.addEventListener('ap-content-ready', this._onReady); }
+  }
+  componentWillUnmount() {
+    if (this._onReady) window.removeEventListener('ap-content-ready', this._onReady);
+  }
+
+  nav(page) {
+    this.setState({ page });
+    if (this._scroll) this._scroll.scrollTo({ top: 0, behavior: 'auto' });
+  }
+
+  renderVals() {
+    const store = window.AP_CONTENT || {};
+    const c = store[this.state.lang] || {};
+    const active = { background:'#163A2B', color:'#FFFFFF', border:'none', padding:'7px 13px', cursor:'pointer', fontFamily:'inherit', fontWeight:700 };
+    const idle = { background:'#FFFFFF', color:'#7C867E', border:'none', padding:'7px 13px', cursor:'pointer', fontFamily:'inherit', fontWeight:700 };
+    const en = this.state.lang === 'en';
+    const page = this.state.page;
+    const stop = (fn) => (e) => { if (e && e.preventDefault) e.preventDefault(); fn(); };
+
+    const navItems = (c.nav || []);
+    const navMap = { programs:'programs', team:'team', calendar:'calendar', about:'about', contact:'contact' };
+    const nav = navItems.map((n) => {
+      const target = navMap[n.id] || n.id;
+      const on = page === target;
+      return {
+        label: n.label,
+        onClick: stop(() => this.nav(target)),
+        style: {
+          color: on ? '#163A2B' : '#2C362E',
+          background: on ? '#E7EBE4' : 'transparent',
+          padding: '8px 14px', borderRadius: '8px', fontWeight: on ? 800 : 600,
+        },
+      };
+    });
+
+    const programs = (c.programs || []).map((p, i) => ({ ...p, mark: String(i + 1).padStart(2, '0') }));
+    const paths = { home:'/', programs:'/programs', team:'/our-team', calendar:'/calendar', about:'/about', contact:'/contact-us' };
+
+    return {
+      c,
+      nav,
+      programs,
+      programsTop: programs.slice(0, 6),
+      addressLine: (c.address || []).join(', '),
+      aboutHeading: c.sub === 'Alianza Comunitaria' ? 'Sobre Alianza Puente' : 'About Alianza Puente',
+      readMore: en ? 'Read our story' : 'Lee nuestra historia',
+      viewAll: en ? 'View all programs' : 'Ver todos los programas',
+      path: paths[page] || '/',
+      isHome: page === 'home', isPrograms: page === 'programs', isTeam: page === 'team',
+      isCalendar: page === 'calendar', isAbout: page === 'about', isContact: page === 'contact',
+      setEn: () => this.setState({ lang:'en' }),
+      setEs: () => this.setState({ lang:'es' }),
+      enBtnStyle: en ? active : idle,
+      esBtnStyle: en ? idle : active,
+      bindScroll: (el) => { this._scroll = el; },
+      goHome: stop(() => this.nav('home')),
+      goPrograms: stop(() => this.nav('programs')),
+      goAbout: stop(() => this.nav('about')),
+      goContact: stop(() => this.nav('contact')),
+    };
+  }
+}
+</script>
+</body>
+</html>

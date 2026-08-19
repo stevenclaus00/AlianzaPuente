@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;}
+  body{margin:0;}
+  a{color:#1F3BE0;text-decoration:none;}
+  a:hover{color:#152CA8;}
+  ::selection{background:#C9D2FF;}
+  @keyframes boldPanelIn{from{opacity:0;transform:translateY(14px) scale(0.995);}to{opacity:1;transform:none;}}
+</style>
+<script src="./content.js"></script>
+<script src="./image-slot.js"></script>
+</helmet>
+
+<div style="font-family:'DM Sans',system-ui,sans-serif;background:#FBF5E9;color:#17140E;-webkit-font-smoothing:antialiased;line-height:1.5;height:100vh;overflow-y:auto;">
+
+  <!-- Persistent header -->
+  <header style="display:flex;align-items:center;justify-content:space-between;gap:24px;padding:18px 44px;border-bottom:2px solid #17140E;background:#FBF5E9;position:sticky;top:0;z-index:30;">
+    <div onClick="{{ goHome }}" style="display:flex;align-items:baseline;gap:12px;cursor:pointer;">
+      <div style="font-family:'DM Serif Display',serif;font-size:25px;letter-spacing:-0.5px;">{{ c.brand }}</div>
+      <div style="font-size:10px;letter-spacing:0.2em;text-transform:uppercase;font-weight:700;color:#1F3BE0;">{{ c.tagline }}</div>
+    </div>
+    <div style="display:flex;align-items:center;gap:14px;">
+      <div style="display:flex;border:2px solid #17140E;font-size:12px;font-weight:700;">
+        <button onClick="{{ setEn }}" style="{{ enBtnStyle }}">EN</button>
+        <button onClick="{{ setEs }}" style="{{ esBtnStyle }}">ES</button>
+      </div>
+      <a href="#" style="background:#1F3BE0;color:#FBF5E9;padding:11px 22px;font-weight:700;font-size:13.5px;text-transform:uppercase;letter-spacing:0.04em;">{{ c.donate }}</a>
+    </div>
+  </header>
+
+  <!-- Persistent hero band -->
+  <section style="max-width:1280px;margin:0 auto;padding:52px 44px 30px;">
+    <div style="font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:0.14em;color:#1F3BE0;margin-bottom:20px;">{{ c.heroEyebrow }}</div>
+    <h1 style="font-family:'DM Serif Display',serif;font-weight:400;font-size:72px;line-height:0.98;letter-spacing:-1.6px;margin:0 0 20px;max-width:16ch;text-wrap:balance;">{{ c.heroTitle }}</h1>
+    <p style="font-size:19px;color:#3B362B;max-width:40em;margin:0;">{{ c.heroBody }}</p>
+  </section>
+
+  <!-- In-frame tab nav (dynamic content switcher) -->
+  <div style="position:sticky;top:75px;z-index:20;background:#FBF5E9;border-top:2px solid #17140E;border-bottom:2px solid #17140E;">
+    <div style="max-width:1280px;margin:0 auto;padding:0 44px;display:flex;align-items:stretch;gap:0;overflow-x:auto;">
+      <sc-for list="{{ tabs }}" as="t" hint-placeholder-count="6">
+        <button onClick="{{ t.onClick }}" style="{{ t.style }}">{{ t.label }}</button>
+      </sc-for>
+    </div>
+  </div>
+
+  <!-- Dynamic frame -->
+  <div style="max-width:1280px;margin:0 auto;padding:44px 44px 72px;min-height:460px;">
+
+    <sc-if value="{{ isHome }}" hint-placeholder-val="{{ true }}">
+    <div style="animation:boldPanelIn .38s cubic-bezier(.2,.7,.2,1) both;">
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:32px;margin-bottom:44px;">
+        <sc-for list="{{ c.stats }}" as="s" hint-placeholder-count="4">
+          <div style="border-top:3px solid #1F3BE0;padding-top:16px;">
+            <div style="font-family:'DM Serif Display',serif;font-size:52px;line-height:0.95;letter-spacing:-1.4px;">{{ s.num }}</div>
+            <div style="font-size:14px;color:#4B463A;margin-top:8px;max-width:15em;">{{ s.label }}</div>
+          </div>
+        </sc-for>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center;">
+        <div>
+          <div style="font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:0.14em;color:#1F3BE0;margin-bottom:14px;">{{ c.missionTitle }}</div>
+          <h2 style="font-family:'DM Serif Display',serif;font-weight:400;font-size:34px;line-height:1.05;letter-spacing:-0.8px;margin:0 0 16px;">{{ c.missionBody }}</h2>
+          <button onClick="{{ goAbout }}" style="background:#17140E;color:#FBF5E9;padding:13px 26px;font-weight:700;font-size:14px;text-transform:uppercase;letter-spacing:0.03em;border:none;cursor:pointer;font-family:inherit;">{{ readMore }}</button>
+        </div>
+        <div style="height:280px;position:relative;border:2px solid #17140E;overflow:hidden;">
+          <image-slot id="bold-hero" shape="rect" fit="cover" placeholder="Bold community photo"></image-slot>
+        </div>
+      </div>
+    </div>
+    </sc-if>
+
+    <sc-if value="{{ isPrograms }}" hint-placeholder-val="{{ false }}">
+    <div style="animation:boldPanelIn .38s cubic-bezier(.2,.7,.2,1) both;">
+      <h2 style="font-family:'DM Serif Display',serif;font-weight:400;font-size:44px;line-height:1;letter-spacing:-1.2px;margin:0 0 8px;">{{ c.programsTitle }}</h2>
+      <p style="font-size:16.5px;color:#4B463A;margin:0 0 32px;max-width:40em;">{{ c.programsBody }}</p>
+      <div>
+        <sc-for list="{{ programs }}" as="p" hint-placeholder-count="12">
+          <div style="display:grid;grid-template-columns:70px 1fr 1.5fr;gap:26px;align-items:baseline;padding:22px 0;border-top:1px solid #D8CFBB;">
+            <div style="font-family:'DM Serif Display',serif;font-size:28px;color:#1F3BE0;">{{ p.mark }}</div>
+            <h3 style="font-family:'DM Serif Display',serif;font-weight:400;font-size:24px;margin:0;letter-spacing:-0.4px;">{{ p.title }}</h3>
+            <p style="font-size:15px;color:#4B463A;margin:0;line-height:1.55;">{{ p.desc }}</p>
+          </div>
+        </sc-for>
+        <div style="border-top:1px solid #D8CFBB;"></div>
+      </div>
+    </div>
+    </sc-if>
+
+    <sc-if value="{{ isTeam }}" hint-placeholder-val="{{ false }}">
+    <div style="animation:boldPanelIn .38s cubic-bezier(.2,.7,.2,1) both;">
+      <h2 style="font-family:'DM Serif Display',serif;font-weight:400;font-size:44px;line-height:1;letter-spacing:-1.2px;margin:0 0 8px;">{{ c.teamTitle }}</h2>
+      <p style="font-size:16.5px;color:#4B463A;margin:0 0 32px;max-width:40em;">{{ c.teamBody }}</p>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:2px solid #17140E;border-left:2px solid #17140E;">
+        <sc-for list="{{ c.team }}" as="m" hint-placeholder-count="6">
+          <div style="border-right:2px solid #17140E;border-bottom:2px solid #17140E;padding:24px;">
+            <div style="width:56px;height:56px;background:#1F3BE0;color:#FBF5E9;display:flex;align-items:center;justify-content:center;font-family:'DM Serif Display',serif;font-size:22px;margin-bottom:16px;">{{ m.initials }}</div>
+            <div style="font-family:'DM Serif Display',serif;font-size:21px;letter-spacing:-0.3px;">{{ m.name }}</div>
+            <div style="font-size:13.5px;color:#6B6455;font-weight:600;text-transform:uppercase;letter-spacing:0.04em;margin-top:2px;">{{ m.role }}</div>
+          </div>
+        </sc-for>
+      </div>
+      <div style="margin-top:28px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;background:#1F3BE0;color:#FBF5E9;padding:26px 30px;">
+        <p style="font-size:16px;margin:0;max-width:46em;">{{ c.volunteerNote }}</p>
+        <button onClick="{{ goContact }}" style="background:#FBF5E9;color:#1F3BE0;padding:12px 24px;font-weight:700;font-size:14px;text-transform:uppercase;letter-spacing:0.03em;border:none;cursor:pointer;font-family:inherit;white-space:nowrap;">{{ c.volunteerCta }}</button>
+      </div>
+    </div>
+    </sc-if>
+
+    <sc-if value="{{ isCalendar }}" hint-placeholder-val="{{ false }}">
+    <div style="animation:boldPanelIn .38s cubic-bezier(.2,.7,.2,1) both;">
+      <h2 style="font-family:'DM Serif Display',serif;font-weight:400;font-size:44px;line-height:1;letter-spacing:-1.2px;margin:0 0 8px;">{{ c.calendarTitle }}</h2>
+      <p style="font-size:16.5px;color:#4B463A;margin:0 0 28px;max-width:40em;">{{ c.calendarBody }}</p>
+      <div>
+        <sc-for list="{{ c.events }}" as="e" hint-placeholder-count="6">
+          <div style="display:grid;grid-template-columns:130px 1fr auto;gap:26px;align-items:center;padding:20px 0;border-top:2px solid #17140E;">
+            <div style="display:flex;align-items:baseline;gap:8px;">
+              <span style="font-family:'DM Serif Display',serif;font-size:38px;line-height:1;">{{ e.day }}</span>
+              <span style="font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:#1F3BE0;">{{ e.month }}</span>
+            </div>
+            <div>
+              <h3 style="font-size:18px;font-weight:700;margin:0 0 3px;">{{ e.title }}</h3>
+              <div style="font-size:14px;color:#6B6455;">{{ e.time }} · {{ e.place }}</div>
+            </div>
+            <button style="font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:0.04em;border:2px solid #17140E;color:#17140E;padding:9px 18px;background:transparent;cursor:pointer;font-family:inherit;">{{ c.rsvp }}</button>
+          </div>
+        </sc-for>
+        <div style="border-top:2px solid #17140E;"></div>
+      </div>
+    </div>
+    </sc-if>
+
+    <sc-if value="{{ isAbout }}" hint-placeholder-val="{{ false }}">
+    <div style="animation:boldPanelIn .38s cubic-bezier(.2,.7,.2,1) both;">
+      <h2 style="font-family:'DM Serif Display',serif;font-weight:400;font-size:44px;line-height:1;letter-spacing:-1.2px;margin:0 0 28px;">{{ aboutHeading }}</h2>
+      <div style="display:grid;grid-template-columns:0.85fr 1.15fr;gap:56px;">
+        <div>
+          <div style="font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:0.14em;color:#1F3BE0;margin-bottom:12px;">{{ c.missionTitle }}</div>
+          <h3 style="font-family:'DM Serif Display',serif;font-weight:400;font-size:30px;line-height:1.05;letter-spacing:-0.7px;margin:0;">{{ c.missionTitle }}</h3>
+        </div>
+        <div>
+          <p style="font-size:18px;color:#332F25;margin:0 0 28px;line-height:1.6;">{{ c.missionBody }}</p>
+          <div style="border-top:2px solid #17140E;padding-top:22px;">
+            <h3 style="font-family:'DM Serif Display',serif;font-weight:400;font-size:24px;margin:0 0 10px;">{{ c.historyTitle }}</h3>
+            <p style="font-size:16px;color:#4B463A;margin:0;line-height:1.6;">{{ c.historyBody }}</p>
+          </div>
+          <div style="margin-top:28px;">
+            <div style="font-size:12px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:#6B6455;margin-bottom:14px;">{{ c.fundersTitle }}</div>
+            <div style="display:flex;flex-wrap:wrap;gap:10px;">
+              <sc-for list="{{ c.funders }}" as="f" hint-placeholder-count="5">
+                <div style="border:2px solid #17140E;padding:9px 16px;font-size:13.5px;font-weight:600;">{{ f }}</div>
+              </sc-for>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    </sc-if>
+
+    <sc-if value="{{ isContact }}" hint-placeholder-val="{{ false }}">
+    <div style="animation:boldPanelIn .38s cubic-bezier(.2,.7,.2,1) both;">
+      <h2 style="font-family:'DM Serif Display',serif;font-weight:400;font-size:44px;line-height:1;letter-spacing:-1.2px;margin:0 0 8px;">{{ c.contactTitle }}</h2>
+      <p style="font-size:16.5px;color:#4B463A;margin:0 0 32px;max-width:36em;">{{ c.contactBody }}</p>
+      <div style="display:grid;grid-template-columns:0.9fr 1.1fr;gap:48px;">
+        <div style="display:flex;flex-direction:column;gap:22px;">
+          <div>
+            <div style="font-size:12px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:#1F3BE0;margin-bottom:5px;">{{ c.visitTitle }}</div>
+            <div style="font-family:'DM Serif Display',serif;font-size:22px;">{{ addressLine }}</div>
+          </div>
+          <div>
+            <div style="font-size:12px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:#1F3BE0;margin-bottom:5px;">Tel</div>
+            <div style="font-family:'DM Serif Display',serif;font-size:22px;">{{ c.phone }}</div>
+          </div>
+          <div>
+            <div style="font-size:12px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:#1F3BE0;margin-bottom:5px;">Email</div>
+            <div style="font-family:'DM Serif Display',serif;font-size:22px;">{{ c.email }}</div>
+          </div>
+          <div>
+            <div style="font-size:12px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:#1F3BE0;margin-bottom:5px;">{{ c.hoursTitle }}</div>
+            <div style="font-family:'DM Serif Display',serif;font-size:22px;">{{ c.hours }}</div>
+          </div>
+        </div>
+        <div style="border:2px solid #17140E;padding:30px;">
+          <div style="display:flex;flex-direction:column;gap:12px;">
+            <input placeholder="{{ c.contactFormName }}" style="border:2px solid #17140E;padding:13px 14px;font-size:14.5px;outline:none;font-family:inherit;background:#FBF5E9;" />
+            <input placeholder="{{ c.contactFormEmail }}" style="border:2px solid #17140E;padding:13px 14px;font-size:14.5px;outline:none;font-family:inherit;background:#FBF5E9;" />
+            <textarea placeholder="{{ c.contactFormMsg }}" rows="4" style="border:2px solid #17140E;padding:13px 14px;font-size:14.5px;outline:none;font-family:inherit;background:#FBF5E9;resize:vertical;"></textarea>
+            <button style="background:#1F3BE0;color:#FBF5E9;border:none;padding:14px;font-weight:700;font-size:15px;text-transform:uppercase;letter-spacing:0.03em;cursor:pointer;font-family:inherit;">{{ c.contactSend }}</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    </sc-if>
+  </div>
+
+  <!-- Footer -->
+  <footer style="background:#17140E;color:#A9A395;padding:52px 44px 38px;border-top:2px solid #17140E;">
+    <div style="max-width:1280px;margin:0 auto;display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:44px;">
+      <div>
+        <div style="font-family:'DM Serif Display',serif;font-size:26px;color:#FBF5E9;margin-bottom:12px;">{{ c.brand }}</div>
+        <p style="font-size:14px;max-width:26em;margin:0 0 16px;line-height:1.6;">{{ c.footerBlurb }}</p>
+        <div style="display:flex;gap:9px;">
+          <a href="#" style="width:36px;height:36px;border:1px solid #3A362B;display:flex;align-items:center;justify-content:center;color:#A9A395;font-size:13px;font-weight:700;">f</a>
+          <a href="#" style="width:36px;height:36px;border:1px solid #3A362B;display:flex;align-items:center;justify-content:center;color:#A9A395;font-size:12px;font-weight:700;">IG</a>
+        </div>
+      </div>
+      <div>
+        <div style="font-size:12px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:#6B6455;margin-bottom:13px;">{{ c.visitTitle }}</div>
+        <div style="font-size:14px;margin-bottom:5px;">{{ addressLine }}</div>
+        <div style="font-size:14px;margin-bottom:5px;">{{ c.phone }}</div>
+        <div style="font-size:14px;">{{ c.email }}</div>
+      </div>
+      <div>
+        <div style="font-size:12px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:#6B6455;margin-bottom:13px;">{{ c.partnersTitle }}</div>
+        <sc-for list="{{ c.partners }}" as="p" hint-placeholder-count="3">
+          <div style="font-size:14px;margin-bottom:5px;">{{ p }}</div>
+        </sc-for>
+      </div>
+    </div>
+    <div style="max-width:1280px;margin:34px auto 0;padding-top:20px;border-top:1px solid #3A362B;font-size:12.5px;color:#6B6455;">© 2026 {{ c.brand }} · {{ c.footerNote }}</div>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1280,&quot;height&quot;:760}}">
+class Component extends DCLogic {
+  state = { lang: 'en', tab: 'home' };
+
+  componentDidMount() {
+    if (window.AP_CONTENT) this.forceUpdate();
+    else { this._onReady = () => this.forceUpdate(); window.addEventListener('ap-content-ready', this._onReady); }
+  }
+  componentWillUnmount() {
+    if (this._onReady) window.removeEventListener('ap-content-ready', this._onReady);
+  }
+
+  renderVals() {
+    const store = window.AP_CONTENT || {};
+    const c = store[this.state.lang] || {};
+    const active = { background:'#17140E', color:'#FBF5E9', border:'none', padding:'7px 13px', cursor:'pointer', fontFamily:'inherit', fontWeight:700 };
+    const idle = { background:'transparent', color:'#17140E', border:'none', padding:'7px 13px', cursor:'pointer', fontFamily:'inherit', fontWeight:700 };
+    const en = this.state.lang === 'en';
+    const tab = this.state.tab;
+    const stop = (fn) => (e) => { if (e && e.preventDefault) e.preventDefault(); fn(); };
+    const setTab = (t) => this.setState({ tab: t });
+
+    const homeLabel = en ? 'Home' : 'Inicio';
+    const base = [{ id: 'home', label: homeLabel }].concat(c.nav || []);
+    const tabs = base.map((n) => {
+      const on = tab === n.id;
+      return {
+        label: n.label,
+        onClick: stop(() => setTab(n.id)),
+        style: {
+          background: 'transparent', border: 'none', cursor: 'pointer', fontFamily: 'inherit',
+          fontSize: '13.5px', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.05em',
+          color: on ? '#1F3BE0' : '#17140E', padding: '16px 20px', whiteSpace: 'nowrap',
+          borderBottom: on ? '3px solid #1F3BE0' : '3px solid transparent', marginBottom: '-2px',
+        },
+      };
+    });
+
+    const programs = (c.programs || []).map((p, i) => ({ ...p, mark: String(i + 1).padStart(2, '0') }));
+
+    return {
+      c,
+      tabs,
+      programs,
+      addressLine: (c.address || []).join(', '),
+      aboutHeading: en ? 'About Alianza Puente' : 'Sobre Alianza Puente',
+      readMore: en ? 'Read our story' : 'Lee nuestra historia',
+      isHome: tab === 'home', isPrograms: tab === 'programs', isTeam: tab === 'team',
+      isCalendar: tab === 'calendar', isAbout: tab === 'about', isContact: tab === 'contact',
+      setEn: () => this.setState({ lang:'en' }),
+      setEs: () => this.setState({ lang:'es' }),
+      enBtnStyle: en ? active : idle,
+      esBtnStyle: en ? idle : active,
+      goHome: stop(() => setTab('home')),
+      goAbout: stop(() => setTab('about')),
+      goContact: stop(() => setTab('contact')),
+    };
+  }
+}
+</script>
+</body>
+</html>
